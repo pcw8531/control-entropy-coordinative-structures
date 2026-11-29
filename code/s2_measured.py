@@ -1,6 +1,6 @@
 """s2. The five measured coordinative structures and the expertise data.
 
-Behind Supplementary Tables 5 and 6, Supplementary Notes 2 and 3, and the upper
+Behind Supplementary Tables 6 and 7, Supplementary Notes 2 and 3, and the upper
 row of Figure 4. Everything here is read from a released file or from a
 published table transcribed into one; nothing was collected for this paper.
 """
@@ -174,7 +174,7 @@ def table_expertise():
 
 def main():
     print('=' * 96)
-    print('SUPPLEMENTARY TABLE 5   five measured coordinative structures')
+    print('SUPPLEMENTARY TABLE 6   five measured coordinative structures')
     print('=' * 96)
     print(f'{"system":<20}{"N":>5}{"H":>10}{"log2 N":>10}{"J":>9}{"2^H":>10}'
           f'{"hub %":>8}{"uniform %":>11}')
@@ -210,7 +210,7 @@ def main():
 
     print()
     print('=' * 96)
-    print('SUPPLEMENTARY TABLE 6   outcome entropy in the expertise data')
+    print('SUPPLEMENTARY TABLE 7   outcome entropy in the expertise data')
     print('=' * 96)
     t = table_expertise()
     print(f'   novice  mean RE {t["novice_mean"]:.2f} cm   SD {t["novice_sd"]:.3f} cm   '

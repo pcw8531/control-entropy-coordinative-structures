@@ -16,7 +16,7 @@ at 291 links and a mean degree of 5.82 at N = 100, which is why the seed is
 there. The seed has 4m elements unless a size is passed, which is twelve at mean
 degree six. The Supplementary Information states two other sizes, and the scripts
 pass them in: six elements at N = 13 and mean degree four (Supplementary Note 1),
-and seven at N = 11 and mean degree six (Supplementary Table 4). The size of the
+and seven at N = 11 and mean degree six (Supplementary Table 5). The size of the
 seed moves the value, which is why each one is stated. Where the seed is not
 smaller than N it cannot be built and the bare form is used; `link_budget_met`
 reports whether the row reached its stated mean degree.

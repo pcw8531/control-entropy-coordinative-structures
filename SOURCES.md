@@ -40,7 +40,7 @@ The script verifies the size and hash above before use. For convenience `data/de
 
 ## Derived files
 
-Ten derived CSV files are released. Nine are computed from the inputs above or transcribed from them, and each carries a comment header naming its origin. The tenth, `s11_controllability_checks.csv`, is written by the s11 notebook from the generated ensembles of Table 1.
+Eleven derived CSV files are released. Nine are computed from the inputs above or transcribed from them, and each carries a comment header naming its origin. The other two, `s11_controllability_checks.csv` and `s12_closed_loop.csv`, are written by the s11 and s12 notebooks from the generated ensembles of Table 1.
 
 ```bash
 python code/verify_published_values.py

@@ -1,11 +1,11 @@
-"""s9 and s10. Supplementary Note 4, Supplementary Table 7, Supplementary Fig. 1
+"""s9 and s10. Supplementary Note 4, Supplementary Table 8, Supplementary Fig. 1
 and the lower row of Figure 4.
 
 Section A resamples the units each measured value rests on, and Section B gives
 the expertise difference its exact interval from the F distribution. Section C
 covers the two sports published as a single profile, which have no unit to
 resample and so meet a null of random graphs at their own size and at the mean
-degree of Supplementary Table 4, six for football and four for handball. Because
+degree of Supplementary Table 5, six for football and four for handball. Because
 a published profile fixes no mean degree, a density check repeats the football
 null at mean degree four.
 
@@ -108,7 +108,7 @@ def density_check(draws=10000):
 
 def main():
     print('=' * 96)
-    print('SUPPLEMENTARY TABLE 7 A and B   resampling the units, and the exact expertise interval')
+    print('SUPPLEMENTARY TABLE 8 A and B   resampling the units, and the exact expertise interval')
     print('=' * 96)
     v = section_a_and_b()
     b = v['basketball']
@@ -134,7 +134,7 @@ def main():
 
     print()
     print('=' * 96)
-    print('SUPPLEMENTARY TABLE 7 C   the two single published profiles against a matched null')
+    print('SUPPLEMENTARY TABLE 8 C   the two single published profiles against a matched null')
     print('=' * 96)
     for name, d in section_c().items():
         print(f'   {name:<10} observed {d["obs"]:.4f}   null 95% '
@@ -149,7 +149,7 @@ def main():
           f'above {d["above"]:.1f} per cent of {d["draws"]:,} draws')
 
     print()
-    print('SUPPLEMENTARY TABLE 7 D   Gini beside the entropy reading')
+    print('SUPPLEMENTARY TABLE 8 D   Gini beside the entropy reading')
     teams, prof = basketball_profiles()
     for nm, p in (('Football', sport_shares('Football')),
                   ('Handball', sport_shares('Handball')),

@@ -12,7 +12,7 @@ set, and the advantage that breaks the equality is functional, co-activation in
 the task rather than seniority.
 
 What it computes. Three curves along one practice trajectory of the earlier
-model (Park, 2026b):
+model (Park, 2026a):
 
   1. H(t), control entropy on the strength shares, expected to fall as weight
      concentrates on hubs.

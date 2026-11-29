@@ -1,6 +1,6 @@
 core loaded: v5 / 24 July 2026 (Methods Eq 1-13)
 ================================================================================================
-SUPPLEMENTARY TABLE 5   five measured coordinative structures
+SUPPLEMENTARY TABLE 6   five measured coordinative structures
 ================================================================================================
 system                  N         H    log2 N        J       2^H   hub %  uniform %
 Football               11    3.3875    3.4594   0.9792     10.47    15.8        9.1
@@ -21,7 +21,7 @@ SUPPLEMENTARY NOTE 2   the leader scan and the cortical file
    eigenvector and strength shares order the regions at a rank correlation of 0.991
 
 ================================================================================================
-SUPPLEMENTARY TABLE 6   outcome entropy in the expertise data
+SUPPLEMENTARY TABLE 7   outcome entropy in the expertise data
 ================================================================================================
    novice  mean RE 4.19 cm   SD 2.196 cm   h 3.106 bits
    expert  mean RE 2.13 cm   SD 0.902 cm   h 1.822 bits

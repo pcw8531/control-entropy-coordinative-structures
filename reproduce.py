@@ -18,8 +18,9 @@ def module_digest():
     hash of the equation module so a reader can confirm the copy they hold is
     the copy the values were computed from.
 
-    Three notebooks are part of this deposit and run on their own: s11, behind
-    Section 3.4, and the notebooks that draw Figure 5 and Supplementary Video 1.
+    Five notebooks are part of this deposit and run on their own: s11 and s12,
+    behind Section 3.4, and the notebooks that draw Figures 5 and 6 and
+    Supplementary Video 1.
     The code that draws the other figures is not included.
     """
     def digest(text):

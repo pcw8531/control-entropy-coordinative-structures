@@ -27,12 +27,14 @@ That script checks the size and hash of every released file it reads, recomputes
 
 | Script | Produces |
 | --- | --- |
-| `code/s1_ensembles.py` | Table 1, Figure 3, Supplementary Note 1 and Supplementary Tables 1 to 3 |
-| `code/s2_measured.py` | Supplementary Tables 5 and 6, Supplementary Notes 2 and 3, and the upper row of Figure 4 |
-| `code/s3_matched_nulls.py` | Supplementary Table 4 |
-| `code/s9_resampling.py` | s9 and s10. Supplementary Note 4, Supplementary Table 7, Supplementary Fig. 1 and the lower row of Figure 4 |
-| `notebooks/s11_controllability_checks.ipynb` | Section 3.4, Supplementary Note 6 and Supplementary Table 8 |
+| `code/s1_ensembles.py` | Table 1, Figure 3, Supplementary Note 1 and Supplementary Tables 1, 3 and 4 |
+| `code/s2_measured.py` | Supplementary Tables 6 and 7, Supplementary Notes 2 and 3, and the upper row of Figure 4 |
+| `code/s3_matched_nulls.py` | Supplementary Table 5 |
+| `code/s9_resampling.py` | s9 and s10. Supplementary Note 4, Supplementary Table 8, Supplementary Fig. 1 and the lower row of Figure 4 |
+| `notebooks/s11_controllability_checks.ipynb` | Section 3.4, Supplementary Note 6 and Supplementary Table 9 |
+| `notebooks/s12_closed_loop.ipynb` | The control loop of Section 3.4, Eqs 16 to 19, Supplementary Note 7 and Supplementary Table 10 |
 | `notebooks/fig5_controllability_publication_1.ipynb` | Figure 5 |
+| `notebooks/fig6_closed_loop_publication_1.ipynb` | Figure 6, drawn from `data/derived/s12_closed_loop.csv` |
 | `notebooks/movie_s1_3.ipynb` | Supplementary Video 1 |
 | `code/s4_learning_entropy.py` | Supplementary Note 5, learning dynamics and the order of change. Specified in advance and checked on simulated data with `--selftest` |
 | `code/s5_open_validation.py` | Supplementary Note 5, football passing networks. Specified in advance and checked on simulated data with `--selftest` |
@@ -52,13 +54,13 @@ The notebooks run on their own under Jupyter. Nothing has to be run in a particu
 | `code/loaders.py` | Readers and the provenance record |
 | `code/s*.py` | The analyses, named as the Supplementary Information names them |
 | `code/verify_published_values.py` | The gate. Hashes every input it reads and recomputes 75 published values behind Sections 3.1 to 3.3 and the behavioural check of Section 3.4. |
-| `notebooks/` | The s11 checks, and the drawing notebooks of Figure 5 and Supplementary Video 1 |
-| `data/derived/` | Ten CSVs. Nine are computed from a released file or transcribed from a published table, and each carries a comment header saying where it came from. `s11_controllability_checks.csv` is the output of the s11 notebook. |
+| `notebooks/` | The s11 and s12 checks, and the drawing notebooks of Figures 5 and 6 and Supplementary Video 1 |
+| `data/derived/` | Eleven CSVs. Nine are computed from a released file or transcribed from a published table, and each carries a comment header saying where it came from. `s11_controllability_checks.csv` and `s12_closed_loop.csv` are the outputs of the s11 and s12 notebooks. |
 | `data/external/` | Files belonging to other groups. See below. |
 | `checksums.sha256` | sha256 of every tracked file in the deposit. Verify with `sha256sum -c checksums.sha256`. |
 | [`SOURCES.md`](SOURCES.md) | Full provenance for every input file |
 
-Script numbers follow the Supplementary Information rather than running consecutively. s10 is the part of `s9_resampling.py` that meets the two single published profiles with a null, and s11 is a notebook.
+Script numbers follow the Supplementary Information rather than running consecutively. s10 is the part of `s9_resampling.py` that meets the two single published profiles with a null, and s11 and s12 are notebooks.
 
 ### Equation numbers
 
@@ -109,7 +111,7 @@ For convenience `data/derived/cov_MOTOR_matrix.csv` holds the same 100 by 100 ar
 
 ## Reproducibility notes
 
-- **Seeds are fixed and reported.** The simulated ensembles use seeds 42 to 141 at one hundred realisations, and seeds 42 to 91 at fifty for N = 500. Supplementary Table 4 uses seeds 42 to 101 at sixty.
+- **Seeds are fixed and reported.** The simulated ensembles use seeds 42 to 141 at one hundred realisations, and seeds 42 to 91 at fifty for N = 500. Supplementary Table 5 uses seeds 42 to 101 at sixty.
 - **Disconnected realisations.** The eigenvector calculation uses the largest connected component, because the leading eigenvector is not unique otherwise, while the degree statistics, the heterogeneity and the assortativity use the full generated graph. The two are read from different objects within one realisation. This is stated because it affects exact reproduction.
 - **Rounding.** Eigenvector shares are rounded to twelve decimal places before use. The solver returns values that differ in the last digits between runs, and the figures draw colours from them, so without the rounding the same script renders two images that differ by a level of grey. Twelve decimals leaves eight significant figures on the smallest share in any figure and moves every reported entropy by less than 1e-12 bits.
 
@@ -117,7 +119,7 @@ For convenience `data/derived/cov_MOTOR_matrix.csv` holds the same 100 by 100 ar
 
 ## Two things a reader should know
 
-**The scale-free seed.** The scale-free ensemble grows from a ring lattice seed so that it holds the link budget of the other three, and the size of the seed moves the value. The seed has twelve elements at N = 100 and N = 270, six in the thirteen-element check of Supplementary Note 1, and seven at N = 11 in Supplementary Table 4. At five and six elements no scale-free ensemble exists at the row's density, so those two cells of Supplementary Table 4 are empty. `code/s3_matched_nulls.py` also prints the superseded form grown from a bare seed beside each row, for the record.
+**The scale-free seed.** The scale-free ensemble grows from a ring lattice seed so that it holds the link budget of the other three, and the size of the seed moves the value. The seed has twelve elements at N = 100 and N = 270, six in the thirteen-element check of Supplementary Note 1, and seven at N = 11 in Supplementary Table 5. At five and six elements no scale-free ensemble exists at the row's density, so those two cells of Supplementary Table 5 are empty. `code/s3_matched_nulls.py` also prints the superseded form grown from a bare seed beside each row, for the record.
 
 **The cortical threshold sweep.** The compression column of `cortical_threshold_sweep.csv` is computed against the logarithm of the number of regions that remain connected at that threshold, not against log2 of 100. The two agree from 1200 links upward, where every region stays connected. The value the paper reports, at every one of the 4950 pairs and with no threshold imposed, is unaffected.
 
@@ -125,9 +127,9 @@ For convenience `data/derived/cov_MOTOR_matrix.csv` holds the same 100 by 100 ar
 
 ## Not included
 
-The code that draws Figures 1 to 4 and 6 is not part of this deposit. It is available from the author on request.
+The code that draws Figures 1 to 4 and 7 is not part of this deposit. It is available from the author on request.
 
-The three analyses specified in advance in Supplementary Note 5 are provided as s4, s5 and s6 and have been checked on simulated data. Each stops with a message until its input is supplied, the learning routine released with Park (2026b) for s4 and the named open releases for s5 and s6. Their results are not part of this paper and will be reported once the analyses have been run.
+The three analyses specified in advance in Supplementary Note 5 are provided as s4, s5 and s6 and have been checked on simulated data. Each stops with a message until its input is supplied, the learning routine released with Park (2026a) for s4 and the named open releases for s5 and s6. Their results are not part of this paper and will be reported once the analyses have been run.
 
 ---
 

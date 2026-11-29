@@ -1,16 +1,16 @@
-"""s3. Supplementary Table 4. Each measured structure against the four generated
+"""s3. Supplementary Table 5. Each measured structure against the four generated
 topologies run at its own size, sixty realisations per cell, compression 1 - J.
 
 The generators are those of Supplementary Note 1, which hold the link budget
 wherever the size allows it. The scale-free ensemble grows from a ring lattice
 seed of twelve elements at N = 100 and N = 270 and of seven elements at N = 11,
-the sizes Supplementary Table 4 states. At five and six elements no scale-free
+the sizes Supplementary Table 5 states. At five and six elements no scale-free
 ensemble exists at the row's density, since ten links on five elements is the
 complete graph and twelve links on six leave only three pairs unlinked, so those
 two cells are empty.
 
 The superseded scale-free form, grown from a bare seed at three links per node at
-every size, is printed beside each row for the record. Supplementary Table 4 does
+every size, is printed beside each row for the record. Supplementary Table 5 does
 not use it.
 """
 import sys
@@ -60,7 +60,7 @@ def cell(kind, N, kmean, seeds=SEEDS_60, bare=False, seed_size=None):
 
 def main():
     print('=' * 104)
-    print('SUPPLEMENTARY TABLE 4   sixty realisations per cell, seeds 42 to 101')
+    print('SUPPLEMENTARY TABLE 5   sixty realisations per cell, seeds 42 to 101')
     print('=' * 104)
     for name, N, kmean, measured, sf_seed in ROWS:
         budget = N * kmean // 2
@@ -82,10 +82,10 @@ def main():
         bm, bsd, blk = cell('scale-free', N, kmean, bare=True)
         print(f'    {"scale-free":<14} {bm:>8.4f} +/- {bsd:.4f}'
               f'  [{blk:.0f} links]   superseded bare-seed form, for the record, '
-              f'not used in Supplementary Table 4')
+              f'not used in Supplementary Table 5')
         sf = [v for v in line if v[0] == 'scale-free']
         if sf:
-            # The ratios use the values as Supplementary Table 4 prints them, to
+            # The ratios use the values as Supplementary Table 5 prints them, to
             # four decimals, so that they can be checked against the table.
             sf4, bm4 = round(sf[0][1], 4), round(bm, 4)
             print(f'    measured {measured:.4f}   '

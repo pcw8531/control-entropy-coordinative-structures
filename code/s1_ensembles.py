@@ -1,5 +1,5 @@
 """s1. The simulated ensembles behind Table 1, Figure 3, Supplementary Note 1 and
-Supplementary Tables 1 to 3.
+Supplementary Tables 1, 3 and 4.
 
 Run directly to print every table. Results are written to results/ as CSV.
 """
@@ -101,7 +101,7 @@ def main():
         w.writerows(rows)
 
     print()
-    print('SUPPLEMENTARY TABLE 2   control entropy across network size, mean degree 6,')
+    print('SUPPLEMENTARY TABLE 3   control entropy across network size, mean degree 6,')
     print('   100 realisations at each size and 50 at N = 500')
     print(f'{"N":>6}' + ''.join(f'{LABEL[k]:>20}' for k in KINDS))
     for N in (50, 100, 200, 500):
@@ -110,7 +110,7 @@ def main():
         print(f'{N:>6}' + ''.join(f'{v:>20.4f}' for v in vals))
 
     print()
-    print('SUPPLEMENTARY TABLE 3   control entropy across mean degree, N = 100')
+    print('SUPPLEMENTARY TABLE 4   control entropy across mean degree, N = 100')
     print(f'{"<k>":>6}' + ''.join(f'{LABEL[k]:>20}' for k in KINDS))
     for km in (4, 6, 10):
         vals = [ensemble(k, 100, km)['H'].mean() for k in KINDS]
